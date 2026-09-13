@@ -12,7 +12,7 @@
 
 ### ノイズフロア
 
-通信波がないときの背景雑音（宇宙空間、大気、受信系機器の熱雑音）で、ある偏差でのランダム様な信号となります。
+通信波がないときの背景雑音（宇宙空間、大気、受信系機器の熱雑音）で、ある標準偏差でのランダムな信号となります。
 疑似的に生成する方法として、ノイズフロアの平均電力値[dBm]に、正規分布の乱数で数dBmの変化を付けます。
 
 ```python
@@ -28,4 +28,7 @@ rng = np.random.default_rng(42)
 power_dbm = NOISEFLOOR_BASE + rng.normal(0, NOISEFLOOR_SD, NUM_POINTS)
 ```
 
-![ノイズフロア生成例](images/simple_noise_floor.png)
+生成したスペクトラム波形の例を次に示します。
+
+<img src="https://github.com/torutk/SpectrumAnalyzer_Ui_demo/blob/main/images/simple_noise_floor.png" width="30%" />
+
