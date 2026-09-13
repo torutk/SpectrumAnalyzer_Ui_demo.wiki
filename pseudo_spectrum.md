@@ -28,4 +28,4 @@ rng = np.random.default_rng(42)
 power_dbm = NOISEFLOOR_BASE + rng.normal(0, NOISEFLOOR_SD, NUM_POINTS)
 ```
 
-![ノイズフロア生成例](wiki/images/simple_noise_floor.png)
+![ノイズフロア生成例](images/simple_noise_floor.png)
