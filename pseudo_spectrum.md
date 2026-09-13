@@ -18,12 +18,14 @@
 ```python
 import numpy as np
 
-FREQ_START = 3500
-FREQ_STOP = 3600
-NUM_POINTS = 10_000
+FREQ_START = 3400e6
+FREQ_STOP = 4200e6
+NUM_POINTS = 10e3
 NOISEFLOOR_BASE = -95
 NOISEFLOOR_SD = 1.5
 
 rng = np.random.default_rng(42)
 power_dbm = NOISEFLOOR_BASE + rng.normal(0, NOISEFLOOR_SD, NUM_POINTS)
 ```
+
+![ノイズフロア生成例](wiki/images/simple_noise_floor.png)
