@@ -30,5 +30,5 @@ power_dbm = NOISEFLOOR_BASE + rng.normal(0, NOISEFLOOR_SD, NUM_POINTS)
 
 生成したスペクトラム波形の例を次に示します。
 
-<img src="https://github.com/torutk/SpectrumAnalyzer_Ui_demo/blob/main/images/simple_noise_floor.png" width="30%" />
+<img src="https://github.com/torutk/SpectrumAnalyzer_Ui_demo/blob/main/images/simple_noise_floor.png" width="50%" />
 
