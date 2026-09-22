@@ -36,7 +36,9 @@ noise_floor_dbm = NOISEFLOOR_BASE + rng.normal(0, NOISEFLOOR_SD, NUM_POINTS)
 
 中心周波数、帯域幅、ロールオフ率を指定し、信号のピーク、Raised Cosine Filterのような滑らかな立ち上がり、立ち下がりを生成します。
 
-次は、3.4GHzから4.2GHzの範囲で10KHz刻みで周波数列を作成、中心周波数を3.9GHz、帯域を10MHz、ロールオフ率を0.35と設定しています。
+#### 変動なしのシンプルな信号
+
+次は、3.4GHzから4.2GHzの範囲で10KHz刻みで周波数列を作成、中心周波数を3.9GHz、帯域を10MHz、ロールオフ率を0.35と設定しています。ロールオフ率は、波形の立ち上がり・立ち下がりの形状（勾配）を定め、0はほぼ矩形、1は非常になだらかな形状となります。
 
 ```python
 freqs = np.arange(3400e6, 4200e6, 10e3)
@@ -72,6 +74,41 @@ shape = np.where(
 
 生成される波形（信号レベルを0から1に正規化した）は次のようになります。
 
-<img width="640" height="400" alt="simple_qpsk_model" src="https://github.com/user-attachments/assets/de043b77-566c-4170-ba80-d294b48c0d0e" />
+<img width="50%" alt="simple_qpsk_model" src="https://github.com/user-attachments/assets/de043b77-566c-4170-ba80-d294b48c0d0e" />
 
+#### ランダムなリップル付加
+
+無線通信受信信号のスペクトラム解析データでは、信号波形にリップル状の変動が乗っています。
+これを模擬するために、前項で作成した信号波形にランダムなノイズを加えます。
+
+```
+    ripple_db = np.random.randn(len(freqs))
+    ripple = 10 ** (ripple_db / 10)
+    mask = shape > 1e-4
+    shape_ripple = shape.copy()
+    shape_ripple[mask] *= ripple[mask]
+```
+
+単純に正規分布に従う乱数を生成（下図の青色の波形）、これを信号と掛け合わせてリップルが加わった信号波形（下図の
+緑色の波形）を模擬します。次のような形状となります。
+
+<img width="50%" alt="ripple_randn" src="https://github.com/user-attachments/assets/8876297d-dfd2-4083-87e4-c96217abf5d6" />
+
+実際に目にするスペクトラムでは、QPSK信号波形の頂上部にここまで細かい周期のノイズが乗っていないので、次のガウスフィルターで滑らかにしてみます。
+
+##### ガウスフィルターをかけたリップル付加
+
+```
+from scipy.ndimage import gaussian_filter1d
+
+    ripple_db = gaussian_filter1d(np.random.randn(len(freqs)), sigma=10)
+    ripple = 10 ** (ripple_db / 10)
+    mask = shape > 1e-4
+    shape_ripple = shape.copy()
+    shape_ripple[mask] *= ripple[mask]
+```
+
+正規分布の乱数を生成後、ガウスフィルターで滑らかにします。
+
+<img width="50%" alt="ripple_gaussian_filter" src="https://github.com/user-attachments/assets/d7b74698-4e6b-4676-bcb5-69511c6b571d" />
 
