@@ -96,19 +96,19 @@ shape = np.where(
 
 実際に目にするスペクトラムでは、QPSK信号波形の頂上部にここまで細かい周期のノイズが乗っていないので、次のガウスフィルターで滑らかにしてみます。
 
-##### ガウスフィルターをかけたリップル付加
+#### ガウスフィルターをかけたリップル付加
 
 ```
 from scipy.ndimage import gaussian_filter1d
 
-    ripple_db = gaussian_filter1d(np.random.randn(len(freqs)), sigma=10)
+    ripple_db = gaussian_filter1d(np.random.randn(len(freqs)), sigma=5)
     ripple = 10 ** (ripple_db / 10)
     mask = shape > 1e-4
     shape_ripple = shape.copy()
     shape_ripple[mask] *= ripple[mask]
 ```
 
-正規分布の乱数を生成後、ガウスフィルターで滑らかにします。
+正規分布の乱数を生成後、ガウスフィルターで滑らかにします。正規分布の乱数をガウシアンフィルターで平滑化します。sigmaの値を大きくすると、乱数によるノイズが滑らかになります。
 
 <img width="50%" alt="ripple_gaussian_filter" src="https://github.com/user-attachments/assets/d7b74698-4e6b-4676-bcb5-69511c6b571d" />
 
